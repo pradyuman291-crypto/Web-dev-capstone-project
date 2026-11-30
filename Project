@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form — Shop All</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f1efe9;
+      color: #262522;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    header {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #dedbd4;
+      font-size: 11px;
+    }
+
+    .nav,
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    .collection-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 35px 0 20px;
+      font-size: 12px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 24px;
+      color: #55534f;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px 16px;
+      padding-bottom: 50px;
+    }
+
+    .product-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 0.82;
+      overflow: hidden;
+      background: #ded9cf;
+    }
+
+    .product-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product:hover img {
+      transform: scale(1.035);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 6px;
+      background: #f7f5f0;
+      color: #272623;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .product-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      font-size: 10px;
+    }
+
+    .product-name {
+      margin: 0;
+    }
+
+    .price {
+      white-space: nowrap;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 4px;
+      margin-top: 7px;
+    }
+
+    .swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid #aaa69f;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        padding: 0 16px;
+      }
+
+      header {
+        height: 54px;
+        font-size: 10px;
+      }
+
+      .nav {
+        gap: 12px;
+      }
+
+      .nav a:nth-child(n + 3) {
+        display: none;
+      }
+
+      .header-actions {
+        gap: 12px;
+      }
+
+      .brand {
+        font-size: 11px;
+      }
+
+      .collection-bar {
+        margin-top: 25px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 10px;
+      }
+
+      .product-info {
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#">Shop</a>
+        <a href="#">Collections</a>
+        <a href="#">Retail</a>
+        <a href="#">About</a>
+      </nav>
+
+      <a class="brand" href="#">H—D Look</a>
+
+      <div class="header-actions">
+        <a href="#">Bag (2)</a>
+        <a href="#">Search</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="collection-bar">
+        <strong>All products</strong>
+        <div class="filters">
+          <a href="#">Sort by</a>
+          <a href="#">Filter (2)</a>
+        </div>
+      </div>
+
+      <section class="product-grid" aria-label="Products">
+        <article class="product">
+          <div class="product-image">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85" alt="Model wearing an oversized sweatshirt">
+          </div>
+          <div class="product-info">
+            <p class="product-name">Daily Cotton Hoodie</p>
+            <span class="price">£79.00</span>
+          </div>
+          <div class="swatches"><span class="swatch" style="background:#eee9df"></span><span class="swatch" style="background:#777"></span><span class="swatch" style="background:#242424"></span></div>
+        </article>
+
+        <article class="product">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85" alt="Model wearing a relaxed cotton T-shirt">
+          </div>
+          <div class="product-info">
+            <p class="product-name">Classic Cotton T-Shirt</p>
+            <span class="price">£48.00</span>
+          </div>
+          <div class="swatches"><span class="swatch" style="background:#e8e5dc"></span><span class="swatch" style="background:#89877f"></span></div>
+        </article>
+
+        <article class="product">
+          <div class="product-image">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85" alt="Brown leather shoulder bag">
+          </div>
+          <div class="product-info">
+            <p class="product-name">Utility Mini Bag</p>
+            <span class="price">£72.00</span>
+          </div>
+          <div class="swatches"><span class="swatch" style="background:#765343"></span><span class="swatch" style="background:#272523"></span></div>
+        </article>
+
+        <article class="product">
+          <div class="product-image">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85" alt="Model wearing a neutral-toned outfit outdoors">
+          </div>
+          <div class="product-info">
+            <p class="product-name">Everyday Cotton Jacket</p>
+            <span class="price">£145.00</span>
+          </div>
+          <div class="swatches"><span class="swatch" style="background:#c2b6a8"></span><span class="swatch" style="background:#666"></span></div>
+        </article>
+
+        <article class="product">
+          <div class="product-image">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85" alt="Model wearing a tan jacket">
+          </div>
+          <div class="product-info">
+            <p class="product-name">Signature Denim Jacket</p>
+            <span class="price">£79.90</span>
+          </div>
+          <div class="swatches"><span class="swatch" style="background:#b8a08e"></span><span class="swatch" style="background:#373b3e"></span></div>
+        </article>
+
+        <article class="product">
+          <div class="product-image">
+            <span class="badge">Best seller</span>
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85" alt="Model wearing a relaxed light blouse">
+          </div>
+          <div class="product-info">
+            <p class="product-name">Soft Elegance Blouse</p>
+            <span class="price">£52.48</span>
+          </div>
+          <div class="swatches"><span class="swatch" style="background:#eee9df"></span><span class="swatch" style="background:#b8b3a9"></span></div>
+        </article>
+
+        <article class="product">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" alt="Model wearing a dark utility vest">
+          </div>
+          <div class="product-info">
+            <p class="product-name">Urban Utility Vest</p>
+            <span class="price">£58.90</span>
+          </div>
+          <div class="swatches"><span class="swatch" style="background:#777467"></span><span class="swatch" style="background:#343532"></span></div>
+        </article>
+
+        <article class="product">
+          <div class="product-image">
+            <span class="badge">Limited</span>
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=85" alt="Model wearing a black sleeveless top">
+          </div>
+          <div class="product-info">
+            <p class="product-name">Breezy Lite Shirt</p>
+            <span class="price">£38.24</span>
+          </div>
+          <div class="swatches"><span class="swatch" style="background:#222"></span><span class="swatch" style="background:#eee9df"></span></div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
